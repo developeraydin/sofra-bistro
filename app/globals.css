@@ -161,3 +161,4 @@ img { max-width: 100%; display: block; }
 .footer-grid h3 { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 .footer-note { border-top: 1px solid var(--line); padding: 16px 0 28px; font-size: 13px; color: var(--faint); }
 .split > .photo { aspect-ratio: 4 / 3; }
+.photo.has-image { position: relative; overflow: hidden; padding: 0; }

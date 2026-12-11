@@ -20,7 +20,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               <Link href={`/${lang}/bestellen`} className="btn btn-outline">{d.home.ctaOrder}</Link>
             </div>
           </div>
-          <Photo label={d.photo.hero} className="hero-photo arch" />
+          <Photo label={d.photo.hero} src="/images/abendtisch.jpg" className="hero-photo arch" priority />
         </section>
       </div>
 
@@ -44,7 +44,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
         <div className="dishes">
           {featuredDishes.map((dish) => (
             <article key={dish.id} className="dish-card">
-              <Photo label={t(dish.photo, lang)} className="arch-sm" />
+              <Photo label={t(dish.photo, lang)} src={dish.image} className="arch-sm" />
               <div className="dish-top"><span>{dish.name}</span><span className="price">{chf(dish.price)}</span></div>
               <p className="muted">{t(dish.desc, lang)}</p>
             </article>

@@ -15,6 +15,7 @@ export type Dish = {
   allergens: Allergen[];
   featured?: boolean;
   photo: Text;
+  image?: string;
 };
 
 export type Category = { id: string; title: Text; dishes: Dish[] };
@@ -76,7 +77,7 @@ export const menu: Category[] = [
         id: "meze-platte",
         name: "Meze-Platte",
         desc: { de: "Für zwei: Auswahl aus sechs Meze mit warmem Fladenbrot", en: "For two: six meze with warm flatbread", tr: "İki kişilik: altı çeşit meze, sıcak pide ekmeği" },
-        price: 24, allergens: ["gluten", "milk", "sesame", "nuts"], featured: true,
+        price: 24, allergens: ["gluten", "milk", "sesame", "nuts"], featured: true, image: "/images/meze-platte.jpg",
         photo: { de: "Foto: Meze-Platte", en: "Photo: meze platter", tr: "Fotoğraf: meze tabağı" },
       },
     ],
@@ -110,7 +111,7 @@ export const menu: Category[] = [
         id: "tandir",
         name: "Kuzu Tandır",
         desc: { de: "Langsam geschmortes Lamm mit Bulgur", en: "Slow-braised lamb with bulgur", tr: "Ağır ateşte pişmiş kuzu, bulgur pilavı" },
-        price: 36, allergens: ["gluten"], featured: true,
+        price: 36, allergens: ["gluten"], featured: true, image: "/images/lamm.jpg",
         photo: { de: "Foto: Kuzu Tandır", en: "Photo: lamb tandır", tr: "Fotoğraf: kuzu tandır" },
       },
     ],
