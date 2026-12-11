@@ -3,22 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { locales, localeLabels, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
+import LanguageMenu from "./LanguageMenu";
 import type { Dictionary } from "@/lib/dictionary";
 
 export default function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const rest = pathname.split("/").slice(2).join("/");
   const links = [
     { href: `/${lang}/speisekarte`, label: dict.nav.menu },
     { href: `/${lang}/geschichte`, label: dict.nav.story },
     { href: `/${lang}/kontakt`, label: dict.nav.contact },
   ];
-
-  function chooseLanguage(l: Locale) {
-    document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
-  }
 
   return (
     <header className="header">
@@ -31,15 +27,9 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dictionary 
               {l.label}
             </Link>
           ))}
-          <div className="lang" role="group" aria-label={dict.nav.language}>
-            {locales.map((l) => (
-              <Link key={l} href={`/${l}${rest ? "/" + rest : ""}`} aria-current={l === lang ? "true" : undefined}
-                hrefLang={l} onClick={() => chooseLanguage(l)}>
-                {localeLabels[l]}
-              </Link>
-            ))}
-          </div>
         </nav>
+        <div className="header-right">
+        <LanguageMenu lang={lang} label={dict.nav.language} />
         <div className="nav-cta">
           <Link href={`/${lang}/bestellen`} className="btn btn-outline">{dict.nav.order}</Link>
           <Link href={`/${lang}/reservieren`} className="btn btn-primary">{dict.nav.reserve}</Link>
@@ -50,6 +40,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dictionary 
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
       </div>
       <div className="kilim" aria-hidden="true" />
     </header>

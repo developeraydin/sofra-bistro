@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Photo from "@/components/Photo";
+import MapEmbed from "@/components/MapEmbed";
 import { getDictionary } from "@/lib/dictionary";
 import { type Locale } from "@/lib/i18n";
 
@@ -23,7 +23,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
           <div><h2 style={{ fontSize: 22, marginBottom: 6 }}>{d.info.hoursTitle}</h2><p>{d.info.hours}</p><p>{d.info.hoursDetail}</p><p>{d.info.closed}</p></div>
           <p className="muted">{d.contact.transport}</p>
         </div>
-        <Photo label={d.contact.mapPlaceholder} className="arch-sm" />
+        <MapEmbed title={d.contact.mapPlaceholder} note={d.contact.mapNote} linkLabel={d.contact.openInMaps} />
       </div>
     </div>
   );
