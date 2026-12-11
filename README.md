@@ -15,10 +15,21 @@ npm run dev
 
 Dann http://localhost:3000 öffnen.
 
+## Umgebungsvariablen (Vercel)
+
+| Name | Wozu |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres (wird von der Vercel-Integration gesetzt) |
+| `RESEND_API_KEY` | E-Mails über Resend |
+| `CRON_SECRET` | schützt den täglichen Erinnerungs-Job |
+| `SITE_URL`, `MAIL_FROM` | optional |
+
+Lokal ohne `DATABASE_URL` nutzt `npm run dev` eine Test-Datenbank im Arbeitsspeicher (PGlite).
+
 ## Stand
 
 - [x] 5a – Vitrine: Startseite, Speisekarte, Geschichte, Kontakt, Impressum, Datenschutz (Platzhalter)
-- [ ] 5b – Online-Reservierung mit freien Zeiten und Bestätigungs-E-Mail
+- [x] 5b – Online-Reservierung mit freien Zeiten, Bestätigungs- und Erinnerungs-E-Mail, Stornolink
 - [ ] 5c – Take-away: Warenkorb, Abholzeit, Bezahlung (TWINT, Karte)
 
 Alles in eckigen Klammern, z. B. `[TELEFON]`, ist ein Platzhalter für echte Angaben.

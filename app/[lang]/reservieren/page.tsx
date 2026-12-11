@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ReservationForm from "@/components/ReservationForm";
 import { getDictionary } from "@/lib/dictionary";
 import { type Locale } from "@/lib/i18n";
 
@@ -7,18 +8,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   return { title: `${getDictionary(lang).reserve.title} – Sofra` };
 }
 
-// Schritt 5b ersetzt diese Seite durch das Online-Reservierungsformular.
 export default async function ReservePage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const d = getDictionary(lang);
   return (
     <div className="container" style={{ paddingBottom: 64 }}>
-      <div className="page-title"><h1>{d.reserve.title}</h1></div>
-      <div className="notice">
-        <h2 style={{ fontSize: 24 }}>{d.reserve.soonTitle}</h2>
-        <p className="muted">{d.reserve.soonText}</p>
-        <p>{d.info.phone}</p>
+      <div className="page-title">
+        <h1>{d.reserve.title}</h1>
+        <p className="muted">{d.reserve.intro}</p>
       </div>
+      <ReservationForm lang={lang} t={d.reserve} phone={d.info.phone} />
     </div>
   );
 }
