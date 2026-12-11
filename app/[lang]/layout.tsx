@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: dict.meta.title,
     description: dict.meta.description,
+    // Lernprojekt: nicht in Suchmaschinen aufnehmen.
+    robots: { index: false, follow: false },
     alternates: { languages: Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}`])) },
   };
 }

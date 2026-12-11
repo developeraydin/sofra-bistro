@@ -90,7 +90,7 @@ export const menu: Category[] = [
         id: "manti",
         name: "Kayseri Mantı",
         desc: { de: "Handgefaltete Teigtaschen, Joghurt, Paprikabutter, Minze", en: "Hand-folded dumplings, yoghurt, paprika butter, mint", tr: "El açması mantı, yoğurt, kırmızı biberli tereyağı, nane" },
-        price: 28, allergens: ["gluten", "milk", "egg"], featured: true,
+        price: 28, allergens: ["gluten", "milk", "egg"], featured: true, image: "/images/manti.jpg",
         photo: { de: "Foto: Kayseri Mantı", en: "Photo: Kayseri mantı", tr: "Fotoğraf: Kayseri mantısı" },
       },
       {

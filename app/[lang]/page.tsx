@@ -54,7 +54,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
       <section className="section container">
         <div className="split">
-          <Photo label={d.photo.kitchen} className="arch-sm" />
+          <Photo label={d.photo.kitchen} src="/images/kueche.jpg" className="arch-sm" />
           <div style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
             <h2 style={{ fontSize: "clamp(28px, 4vw, 38px)" }}>{d.home.storyTitle}</h2>
             <p className="muted">{d.home.storyText}</p>

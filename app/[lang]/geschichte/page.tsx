@@ -20,7 +20,7 @@ export default async function StoryPage({ params }: { params: Promise<{ lang: Lo
           {d.story.paragraphs.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
           <div><Link href={`/${lang}/reservieren`} className="btn btn-primary">{d.home.ctaReserve}</Link></div>
         </div>
-        <Photo label={d.photo.kitchen} className="arch" />
+        <Photo label={d.photo.kitchen} src="/images/kueche.jpg" className="arch" />
       </div>
     </div>
   );

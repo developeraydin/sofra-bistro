@@ -22,3 +22,8 @@ Dann http://localhost:3000 öffnen.
 - [ ] 5c – Take-away: Warenkorb, Abholzeit, Bezahlung (TWINT, Karte)
 
 Alles in eckigen Klammern, z. B. `[TELEFON]`, ist ein Platzhalter für echte Angaben.
+
+## Bildnachweis
+
+- Abendtisch, Meze-Platte, Lamm: Unsplash (Unsplash-Lizenz)
+- Mantı, Küche: iStock-Vorschaubilder, **nicht lizenziert** – nur für dieses private Lernprojekt. Für eine echte Nutzung lizenzieren oder ersetzen.
