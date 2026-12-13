@@ -81,3 +81,15 @@ export async function markReminded(id: number) {
   const q = await db();
   await q(`UPDATE reservations SET reminder_sent = TRUE WHERE id = $1`, [id]);
 }
+
+export type ListedReservation = Reservation & { created_at: string };
+
+/** Alle Reservierungen (auch stornierte) in einem Datumsbereich, nach Tag und Uhrzeit sortiert. */
+export async function listReservations(from: string, to: string): Promise<ListedReservation[]> {
+  const q = await db();
+  return (await q(
+    `SELECT id, to_char(date, 'YYYY-MM-DD') AS date, time, guests, name, phone, email, note, lang, status, cancel_token,
+            to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at
+     FROM reservations WHERE date BETWEEN $1::date AND $2::date
+     ORDER BY date, time, created_at`, [from, to])) as unknown as ListedReservation[];
+}

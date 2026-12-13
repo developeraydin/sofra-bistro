@@ -223,3 +223,35 @@ img { max-width: 100%; display: block; }
 .done-icon { width: 72px; height: 72px; border-radius: 36px; background: var(--red); display: flex; align-items: center; justify-content: center; }
 .btn.whatsapp { background: #25d366; color: #0b2e17; }
 .btn.whatsapp:hover { background: #3ee07c; color: #0b2e17; }
+
+/* Küchenliste */
+.k-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; }
+.k-head form { margin: 0; }
+.tabs a.tab-on { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 600; }
+.k-day { margin-top: 28px; }
+.k-day h2 { font-size: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); }
+.k-sum { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--gold); }
+.k-table { display: flex; flex-direction: column; }
+.k-row { display: grid; grid-template-columns: 64px 40px minmax(160px, 1.3fr) minmax(170px, 1.2fr) minmax(120px, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.k-th { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; padding: 10px 0 6px; }
+.k-time { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.k-guests { font-weight: 700; font-size: 18px; color: var(--gold); }
+.k-contact a { color: var(--muted); }
+.k-note { color: var(--muted); }
+.k-lang { font-size: 11px; color: var(--faint); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+.k-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; background: var(--gold); color: var(--bg); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+.k-badge-red { background: var(--red); color: #fff; }
+.k-cancelled { opacity: .55; }
+.k-cancelled .k-time, .k-cancelled .k-guests, .k-cancelled b, .k-cancelled .k-contact, .k-cancelled .k-note { text-decoration: line-through; }
+@media (max-width: 760px) {
+  .k-th { display: none; }
+  .k-row { grid-template-columns: 58px 32px 1fr; row-gap: 4px; }
+  .k-contact, .k-note { grid-column: 3; font-size: 14px; }
+  .k-note:empty { display: none; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .k-head .btn-row, .tabs, .faint { display: none; }
+  .k-row { border-color: #ccc; }
+  .k-guests, .k-sum { color: #000; }
+}

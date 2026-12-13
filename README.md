@@ -22,11 +22,16 @@ Dann http://localhost:3000 öffnen.
 | `DATABASE_URL` | Neon Postgres (wird von der Vercel-Integration gesetzt) |
 | `RESEND_API_KEY` | E-Mails über Resend |
 | `CRON_SECRET` | schützt den täglichen Erinnerungs-Job |
+| `ADMIN_PASSWORD` | Passwort für die Küchenliste unter `/kueche` |
 | `BUSINESS_WHATSAPP` | WhatsApp-Nummer des Restaurants (Knopf auf der Bestätigungsseite) |
 | `RESTAURANT_EMAIL` | optional: Restaurant erhält eine Mail bei jeder neuen oder stornierten Reservierung |
 | `SITE_URL`, `MAIL_FROM` | optional |
 
 Lokal ohne `DATABASE_URL` nutzt `npm run dev` eine Test-Datenbank im Arbeitsspeicher (PGlite).
+
+## Küchenliste
+
+`/kueche` zeigt alle Reservierungen nach Tag und Uhrzeit, stornierte durchgestrichen, aktualisiert sich jede Minute und lässt sich als CSV (Excel) herunterladen oder ausdrucken.
 
 ## Stand
 
