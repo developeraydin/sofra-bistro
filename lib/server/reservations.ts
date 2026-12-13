@@ -51,6 +51,7 @@ export async function createReservation(r: NewReservation): Promise<CreateResult
     [r.date, r.time, r.guests, r.name.trim(), r.phone.trim(), r.email.trim().toLowerCase(), r.note?.trim() || null, r.lang, token, CAPACITY_PER_SLOT],
   );
   if (rows.length === 0) return { ok: false, error: "full" };
+  if (process.env.NODE_ENV !== "production") console.log(`[dev] Stornolink: /${r.lang}/reservieren/storno?token=${token}`);
   return { ok: true, id: Number(rows[0].id), cancelToken: token };
 }
 
@@ -63,10 +64,11 @@ export async function findByToken(token: string): Promise<Reservation | null> {
   return (rows[0] as unknown as Reservation) ?? null;
 }
 
-export async function cancelByToken(token: string): Promise<Reservation | null> {
+/** Storniert; `changed` ist nur dann true, wenn die Reservierung bis eben noch bestätigt war. */
+export async function cancelByToken(token: string): Promise<{ reservation: Reservation | null; changed: boolean }> {
   const q = await db();
-  await q(`UPDATE reservations SET status = 'cancelled' WHERE cancel_token = $1 AND status = 'confirmed'`, [token]);
-  return findByToken(token);
+  const rows = await q(`UPDATE reservations SET status = 'cancelled' WHERE cancel_token = $1 AND status = 'confirmed' RETURNING id`, [token]);
+  return { reservation: await findByToken(token), changed: rows.length > 0 };
 }
 
 export async function dueReminders(date: string): Promise<Reservation[]> {

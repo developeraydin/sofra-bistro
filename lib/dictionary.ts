@@ -107,6 +107,7 @@ const de = {
     cancelButton: "Ja, stornieren",
     cancelled: "Ihre Reservierung ist storniert. Schade – vielleicht ein anderes Mal!",
     notFound: "Diese Reservierung wurde nicht gefunden.",
+    cancelMailed: "Eine Bestätigung der Stornierung haben wir Ihnen per E-Mail geschickt.",
   },
   order: {
     title: "Take-away bestellen",
@@ -260,6 +261,7 @@ const en: Dictionary = {
     cancelButton: "Yes, cancel",
     cancelled: "Your booking has been cancelled. Maybe next time!",
     notFound: "This booking could not be found.",
+    cancelMailed: "We have sent you a confirmation of the cancellation by email.",
   },
   order: {
     title: "Order take-away",
@@ -411,6 +413,7 @@ const tr: Dictionary = {
     cancelButton: "Evet, iptal et",
     cancelled: "Rezervasyonunuz iptal edildi. Belki bir dahaki sefere!",
     notFound: "Bu rezervasyon bulunamadı.",
+    cancelMailed: "İptal onayını size e-postayla gönderdik.",
   },
   order: {
     title: "Paket sipariş",

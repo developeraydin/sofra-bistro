@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DatabaseNotConfigured } from "@/lib/server/db";
-import { sendReservationMail } from "@/lib/server/email";
+import { notifyRestaurant, sendReservationMail } from "@/lib/server/email";
 import { createReservation, findByToken, validate } from "@/lib/server/reservations";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,7 @@ export async function POST(req: NextRequest) {
     if (!result.ok) return NextResponse.json({ error: result.error }, { status: 409 });
     const saved = await findByToken(result.cancelToken);
     const mailed = saved ? await sendReservationMail(saved, "confirm") : false;
+    if (saved) await notifyRestaurant(saved, "new");
     return NextResponse.json({ ok: true, id: result.id, mailed });
   } catch (e) {
     if (e instanceof DatabaseNotConfigured) return NextResponse.json({ error: "not_configured" }, { status: 503 });

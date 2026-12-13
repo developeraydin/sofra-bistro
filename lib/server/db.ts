@@ -21,7 +21,9 @@ async function getQuery(): Promise<Query> {
     queryFn = async (text, params = []) => (await sql.query(text, params)) as Row[];
   } else if (process.env.NODE_ENV !== "production") {
     const { PGlite } = await import("@electric-sql/pglite");
-    const db = new PGlite();
+    // Eine gemeinsame Test-Datenbank für alle Teile der App (Seiten und API teilen sich so die Daten).
+    const g = globalThis as unknown as { __sofraPglite?: InstanceType<typeof PGlite> };
+    const db = (g.__sofraPglite ??= new PGlite());
     queryFn = async (text, params = []) => (await db.query<Row>(text, params)).rows;
   } else {
     throw new DatabaseNotConfigured("DATABASE_URL fehlt");

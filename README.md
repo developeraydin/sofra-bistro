@@ -22,6 +22,7 @@ Dann http://localhost:3000 öffnen.
 | `DATABASE_URL` | Neon Postgres (wird von der Vercel-Integration gesetzt) |
 | `RESEND_API_KEY` | E-Mails über Resend |
 | `CRON_SECRET` | schützt den täglichen Erinnerungs-Job |
+| `RESTAURANT_EMAIL` | optional: Restaurant erhält eine Mail bei jeder neuen oder stornierten Reservierung |
 | `SITE_URL`, `MAIL_FROM` | optional |
 
 Lokal ohne `DATABASE_URL` nutzt `npm run dev` eine Test-Datenbank im Arbeitsspeicher (PGlite).
