@@ -17,7 +17,7 @@ export default async function ReservePage({ params }: { params: Promise<{ lang: 
         <h1>{d.reserve.title}</h1>
         <p className="muted">{d.reserve.intro}</p>
       </div>
-      <ReservationForm lang={lang} t={d.reserve} phone={d.info.phone} />
+      <ReservationForm lang={lang} t={d.reserve} phone={d.info.phone} whatsapp={process.env.BUSINESS_WHATSAPP} />
     </div>
   );
 }

@@ -221,3 +221,5 @@ img { max-width: 100%; display: block; }
 .done { align-items: flex-start; }
 .done h2 { font-size: 34px; }
 .done-icon { width: 72px; height: 72px; border-radius: 36px; background: var(--red); display: flex; align-items: center; justify-content: center; }
+.btn.whatsapp { background: #25d366; color: #0b2e17; }
+.btn.whatsapp:hover { background: #3ee07c; color: #0b2e17; }
