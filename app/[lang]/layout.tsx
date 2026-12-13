@@ -12,6 +12,9 @@ import BottomBar from "@/components/BottomBar";
 import { getDictionary } from "@/lib/dictionary";
 import { htmlLang, isLocale, locales } from "@/lib/i18n";
 
+// Nur die vier Sprachen sind gültig; alles andere (z. B. /robots.txt) ergibt 404 statt eines Fehlers.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
