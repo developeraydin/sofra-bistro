@@ -7,6 +7,7 @@ import { COOKIE, cookieValue, isAuthed, passwordOk } from "@/lib/server/auth";
 import { DatabaseNotConfigured } from "@/lib/server/db";
 import { listReservations, type ListedReservation } from "@/lib/server/reservations";
 import AutoRefresh from "./AutoRefresh";
+import Orders from "./Orders";
 
 export const dynamic = "force-dynamic";
 
@@ -35,8 +36,10 @@ async function logout() {
   redirect("/kueche");
 }
 
-export default async function KuechePage({ searchParams }: { searchParams: Promise<{ ansicht?: string; falsch?: string }> }) {
-  const { ansicht, falsch } = await searchParams;
+export default async function KuechePage({ searchParams }: { searchParams: Promise<{ ansicht?: string; falsch?: string; liste?: string }> }) {
+  const { ansicht, falsch, liste } = await searchParams;
+  const isOrders = liste === "bestellungen";
+  const q = (v: string) => `/kueche?${isOrders ? "liste=bestellungen&" : ""}ansicht=${v}`;
 
   if (!process.env.ADMIN_PASSWORD) {
     return <main className="container" style={{ padding: "48px 24px" }}><div className="notice"><h1 style={{ fontSize: 28 }}>Küche</h1><p>ADMIN_PASSWORD ist noch nicht gesetzt.</p></div></main>;
@@ -79,21 +82,27 @@ export default async function KuechePage({ searchParams }: { searchParams: Promi
     <main className="container kueche" style={{ paddingTop: 24, paddingBottom: 64 }}>
       <header className="k-head">
         <div>
-          <h1 style={{ fontSize: 32 }}>Reservierungen</h1>
+          <h1 style={{ fontSize: 32 }}>{isOrders ? "Take-away-Bestellungen" : "Reservierungen"}</h1>
           <AutoRefresh />
         </div>
         <div className="btn-row">
-          <a className="btn btn-outline" href={`/kueche/export?ansicht=${view}`}>Excel (CSV)</a>
+          {!isOrders && <a className="btn btn-outline" href={`/kueche/export?ansicht=${view}`}>Excel (CSV)</a>}
           <form action={logout}><button className="btn btn-outline" type="submit">Abmelden</button></form>
         </div>
       </header>
 
+      <nav className="k-switch" aria-label="Liste">
+        <Link href={`/kueche?ansicht=${view}`} aria-current={!isOrders ? "page" : undefined}>Reservierungen</Link>
+        <Link href={`/kueche?liste=bestellungen&ansicht=${view}`} aria-current={isOrders ? "page" : undefined}>Bestellungen</Link>
+      </nav>
+
       <nav className="tabs" aria-label="Ansicht" style={{ position: "static" }}>
         {(Object.keys(VIEWS) as View[]).map((v) => (
-          <Link key={v} href={`/kueche?ansicht=${v}`} aria-current={v === view ? "page" : undefined} className={v === view ? "tab-on" : ""}>{VIEWS[v].label}</Link>
+          <Link key={v} href={q(v)} aria-current={v === view ? "page" : undefined} className={v === view ? "tab-on" : ""}>{VIEWS[v].label}</Link>
         ))}
       </nav>
 
+      {isOrders ? <Orders from={from} to={to} today={today} dayTitle={dayTitle} reverse={view === "vergangen"} /> : <>
       <p className="muted" style={{ margin: "14px 0 8px" }}>
         {active.length} aktive Reservierungen · {active.reduce((s, r) => s + r.guests, 0)} Gäste
         {rows.length > active.length && ` · ${rows.length - active.length} storniert`}
@@ -138,6 +147,7 @@ export default async function KuechePage({ searchParams }: { searchParams: Promi
           </section>
         );
       })}
+      </>}
     </main>
   );
 }

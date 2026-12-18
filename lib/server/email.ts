@@ -1,5 +1,6 @@
 import "server-only";
 import { buildIcs, googleCalendarUrl, waLink, type CalendarEvent } from "@/lib/calendar";
+import type { Order } from "./orders";
 import type { Reservation } from "./reservations";
 
 // E-Mails über Resend (https://resend.com). Ohne RESEND_API_KEY wird nichts versendet, nur protokolliert.
@@ -175,4 +176,83 @@ export async function notifyRestaurant(r: Reservation, event: "new" | "cancelled
   </body></html>`;
   const plain = `${what}\n${formatDate(r.date, "de")} ${r.time} · ${r.guests} P. · ${r.name} · ${r.phone} · ${r.email}${r.note ? " · " + r.note : ""}\nWhatsApp: ${wa}`;
   await send(to, `${what}: ${r.date} ${r.time}, ${r.guests} P. – ${r.name}`, html, plain, [ics(calEvent)]);
+}
+
+// ---------- Take-away ----------
+
+const orderText = {
+  de: {
+    paidSubject: (c: string) => `Ihre Bestellung bei Sofra (${c})`,
+    readySubject: (c: string) => `Ihre Bestellung ${c} ist abholbereit`,
+    paid: "vielen Dank für Ihre Bestellung. Die Zahlung ist eingegangen.",
+    ready: "Ihre Bestellung ist fertig und wartet auf Sie. Guten Appetit!",
+    pickup: "Abholung", code: "Abholcode", total: "Total (bezahlt)",
+    codeHint: "Nennen Sie bei der Abholung einfach Ihren Code.",
+  },
+  en: {
+    paidSubject: (c: string) => `Your Sofra order (${c})`,
+    readySubject: (c: string) => `Your order ${c} is ready for pick-up`,
+    paid: "thank you for your order. Your payment has been received.",
+    ready: "your order is ready and waiting for you. Enjoy your meal!",
+    pickup: "Pick-up", code: "Pick-up code", total: "Total (paid)",
+    codeHint: "Just tell us your code when you pick up.",
+  },
+  tr: {
+    paidSubject: (c: string) => `Sofra siparişiniz (${c})`,
+    readySubject: (c: string) => `${c} numaralı siparişiniz hazır`,
+    paid: "siparişiniz için teşekkür ederiz. Ödemeniz alındı.",
+    ready: "siparişiniz hazır ve sizi bekliyor. Afiyet olsun!",
+    pickup: "Teslim alma", code: "Teslim kodu", total: "Toplam (ödendi)",
+    codeHint: "Teslim alırken kodunuzu söylemeniz yeterli.",
+  },
+};
+const chf = (c: number) => `CHF ${(c / 100).toFixed(2)}`;
+
+function orderTable(o: Order) {
+  const rows = o.items.map((i) => `<tr><td style="padding:6px 0">${i.qty} × ${esc(i.name)}</td><td style="padding:6px 0;text-align:right">${chf(i.qty * i.unit_cents)}</td></tr>`).join("");
+  return `<table style="width:100%;border-collapse:collapse;font-size:15px">${rows}</table>`;
+}
+
+export async function sendOrderMail(o: Order, kind: "paid" | "ready"): Promise<boolean> {
+  const t = text[L(o.lang)];
+  const ot = orderText[L(o.lang)];
+  const when = `${formatDate(o.pickup_date, o.lang)} · ${o.pickup_time}`;
+  const event: CalendarEvent = { uid: `o${o.id}`, date: o.pickup_date, time: o.pickup_time, title: `Sofra Take-away ${o.code}`, description: `${ot.code}: ${o.code}` };
+  const html = `<!doctype html><html><body style="margin:0;background:#1e1612;font-family:Arial,sans-serif;color:#f3e6d3">
+  <div style="max-width:520px;margin:0 auto;padding:32px 24px">
+    <div style="font-family:Georgia,serif;font-size:30px;font-weight:bold">Sofra</div>
+    <div style="height:6px;background:#8e1f1b;border-top:3px solid #d9a441;margin:12px 0 24px"></div>
+    <p style="font-size:16px;line-height:1.6">${esc(t.hello(o.name))}, ${kind === "paid" ? ot.paid : ot.ready}</p>
+    <div style="background:#2a1f19;border-radius:12px;padding:18px;margin:20px 0">
+      <div style="font-size:13px;color:#cdb9a3">${ot.code}</div>
+      <div style="font-family:Georgia,serif;font-size:34px;font-weight:bold;color:#d9a441;letter-spacing:4px">${o.code}</div>
+      <div style="font-size:16px;margin-top:8px">${ot.pickup}: ${esc(when)}</div>
+    </div>
+    ${kind === "paid" ? `${orderTable(o)}<p style="font-size:16px;border-top:1px solid #3d2e24;padding-top:10px"><b>${ot.total}: ${chf(o.total_cents)}</b></p>` : ""}
+    <p style="font-size:14px;color:#cdb9a3">${ot.codeHint}</p>
+    <p style="font-size:14px;color:#cdb9a3;margin-top:28px">${t.bye}</p>
+  </div></body></html>`;
+  const plain = `${t.hello(o.name)}, ${kind === "paid" ? ot.paid : ot.ready}\n\n${ot.code}: ${o.code}\n${ot.pickup}: ${when}\n${kind === "paid" ? o.items.map((i) => `${i.qty} × ${i.name}`).join("\n") + `\n${ot.total}: ${chf(o.total_cents)}` : ""}\n\n${t.bye}`;
+  return send(o.email, kind === "paid" ? ot.paidSubject(o.code) : ot.readySubject(o.code), html, plain, kind === "paid" ? [ics(event)] : []);
+}
+
+/** Neue bezahlte Bestellung ans Restaurant, mit WhatsApp-Knopf "Bestellung ist bereit". */
+export async function notifyRestaurantOrder(o: Order): Promise<void> {
+  const to = process.env.RESTAURANT_EMAIL;
+  if (!to) return;
+  const g = { de: "Grüezi", en: "Hello", tr: "Merhaba" }[L(o.lang)];
+  const readyMsg = { de: `${g} ${o.name}, Ihre Sofra-Bestellung ${o.code} ist abholbereit. Bis gleich!`,
+    en: `${g} ${o.name}, your Sofra order ${o.code} is ready for pick-up. See you soon!`,
+    tr: `${g} ${o.name}, ${o.code} numaralı Sofra siparişiniz hazır. Görüşmek üzere!` }[L(o.lang)];
+  const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#222;padding:16px">
+    <h2 style="margin:0 0 4px">Neue Bestellung ${o.code} – bezahlt</h2>
+    <p style="margin:0 0 12px;font-size:16px"><b>Abholung ${formatDate(o.pickup_date, "de")}, ${o.pickup_time} Uhr</b></p>
+    ${orderTable(o).replace(/#f3e6d3/g, "#222")}
+    <p><b>Total ${chf(o.total_cents)}</b> (bezahlt)</p>
+    <p>${esc(o.name)} · ${esc(o.phone)} · ${esc(o.email)}${o.note ? `<br>Notiz: <b>${esc(o.note)}</b>` : ""}</p>
+    <p>${btn(waLink(o.phone, readyMsg), "WhatsApp: «Bestellung bereit» an Gast", "#25D366", "#fff")}</p>
+    <p style="font-size:13px;color:#777">Tipp: In der Küchenliste (/kueche → Bestellungen) auf «Bereit» tippen – der Gast bekommt dann automatisch eine E-Mail.</p>
+  </body></html>`;
+  const plain = `Neue Bestellung ${o.code}\nAbholung ${o.pickup_date} ${o.pickup_time}\n${o.items.map((i) => `${i.qty} × ${i.name}`).join("\n")}\nTotal ${chf(o.total_cents)}\n${o.name} · ${o.phone}${o.note ? "\nNotiz: " + o.note : ""}`;
+  await send(to, `Bestellung ${o.code}: Abholung ${o.pickup_date} ${o.pickup_time} – ${o.name}`, html, plain);
 }

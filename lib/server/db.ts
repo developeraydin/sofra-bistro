@@ -49,6 +49,26 @@ async function ensureSchema(q: Query) {
       created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
     )`);
   await q(`CREATE INDEX IF NOT EXISTS reservations_date_idx ON reservations (date, time)`);
+  await q(`
+    CREATE TABLE IF NOT EXISTS orders (
+      id                BIGSERIAL PRIMARY KEY,
+      code              TEXT NOT NULL UNIQUE,
+      items             JSONB NOT NULL,
+      total_cents       INT  NOT NULL,
+      pickup_date       DATE NOT NULL,
+      pickup_time       TEXT NOT NULL,
+      fulfillment       TEXT NOT NULL DEFAULT 'pickup',
+      name              TEXT NOT NULL,
+      phone             TEXT NOT NULL,
+      email             TEXT NOT NULL,
+      note              TEXT,
+      lang              TEXT NOT NULL DEFAULT 'de',
+      status            TEXT NOT NULL DEFAULT 'pending_payment',
+      stripe_session_id TEXT UNIQUE,
+      created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+      paid_at           TIMESTAMPTZ
+    )`);
+  await q(`CREATE INDEX IF NOT EXISTS orders_pickup_idx ON orders (pickup_date, pickup_time)`);
 }
 
 export async function db(): Promise<Query> {

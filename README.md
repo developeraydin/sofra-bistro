@@ -22,6 +22,8 @@ Dann http://localhost:3000 öffnen.
 | `DATABASE_URL` | Neon Postgres (wird von der Vercel-Integration gesetzt) |
 | `RESEND_API_KEY` | E-Mails über Resend |
 | `CRON_SECRET` | schützt den täglichen Erinnerungs-Job |
+| `STRIPE_SECRET_KEY` | Stripe (Testmodus: `sk_test_…`) für Take-away-Zahlungen |
+| `STRIPE_WEBHOOK_SECRET` | optional: Stripe-Webhook `/api/stripe/webhook` |
 | `ADMIN_PASSWORD` | Passwort für die Küchenliste unter `/kueche` |
 | `BUSINESS_WHATSAPP` | WhatsApp-Nummer des Restaurants (Knopf auf der Bestätigungsseite) |
 | `RESTAURANT_EMAIL` | optional: Restaurant erhält eine Mail bei jeder neuen oder stornierten Reservierung |
@@ -37,7 +39,7 @@ Lokal ohne `DATABASE_URL` nutzt `npm run dev` eine Test-Datenbank im Arbeitsspei
 
 - [x] 5a – Vitrine: Startseite, Speisekarte, Geschichte, Kontakt, Impressum, Datenschutz (Platzhalter)
 - [x] 5b – Online-Reservierung mit freien Zeiten, Bestätigungs- und Erinnerungs-E-Mail, Stornolink
-- [ ] 5c – Take-away: Warenkorb, Abholzeit, Bezahlung (TWINT, Karte)
+- [x] 5c – Take-away: Warenkorb, Abholzeit, Bezahlung über Stripe (TWINT, Karte; Testmodus), Küchenansicht mit «Bereit»/«Abgeholt»
 
 Alles in eckigen Klammern, z. B. `[TELEFON]`, ist ein Platzhalter für echte Angaben.
 

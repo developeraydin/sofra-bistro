@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import AddToCart from "@/components/AddToCart";
+import CartBar from "@/components/CartBar";
 import { getDictionary } from "@/lib/dictionary";
 import { type Locale } from "@/lib/i18n";
 import { allergenList, chf, menu, t } from "@/lib/menu";
@@ -33,12 +35,16 @@ export default async function MenuPage({ params }: { params: Promise<{ lang: Loc
                 <p className="muted">{t(dish.desc, lang)}</p>
                 {dish.allergens.length > 0 && <p className="allergens">{d.menu.allergens}: {allergenList(dish, lang)}</p>}
               </div>
-              <div className="price" style={{ fontWeight: 600 }}>{chf(dish.price)}</div>
+              <div className="dish-side">
+                <div className="price" style={{ fontWeight: 600 }}>{chf(dish.price)}</div>
+                <AddToCart id={dish.id} name={dish.name} labels={{ add: d.order.add, fewer: d.order.fewer, more: d.order.more }} />
+              </div>
             </div>
           ))}
         </section>
       ))}
       <p className="allergens" style={{ marginTop: 20 }}>{d.menu.pricesNote}</p>
+      <CartBar lang={lang} labels={{ cart: d.order.cart, items: d.order.items, toOrder: d.order.toOrder }} />
     </div>
   );
 }
